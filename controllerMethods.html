@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body>
+
+<div ng-app="myApp" ng-controller="personCtrl">
+
+Name: <input type="text" ng-model="name"><br>
+Job: <input type="text" ng-model="job"><br>
+Salary: <input type="text" ng-model="salary"><br>
+HRA: <input type="text" value="{{salary*2/100}}"><br>
+DA: <input type="text" value="{{salary*3/100}}"><br>
+TA: <input type="text" value="{{salary*4/100}}"><br>
+Gross: <input type="text" value="{{salary+hra+da+ta}}"><br>
+Employee: {{employe()}}
+
+</div>
+
+<script>
+var app = angular.module('myApp', []);
+app.controller('personCtrl', function($scope) {
+    $scope.name = "John";
+    $scope.job = "CA";
+    $scope.salary = 200000;
+    $scope.employe = function() {
+        $scope.hra=$scope.salary*2/100;
+        $scope.da=$scope.salary*3/100;
+        $scope.ta=$scope.salary*4/100;
+        $scope.gross=$scope.salary+$scope.hra+$scope.da+$scope.ta;
+        return $scope.name + " " + $scope.job + " " + $scope.salary + " " + $scope.hra + " " + $scope.da + " " + $scope.ta + " " + $scope.gross;
+    };
+});
+</script>
+
+</body>
+</html>
